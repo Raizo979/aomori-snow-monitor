@@ -2,14 +2,14 @@
   青森・八戸 雪情報モニター - 画面処理
   作成日 : 2026-12-14
   更新日 : 2026-12-14
-  バージョン : β1.0.0
+  バージョン : β1.0.1
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.0.0';
+  const APP_VERSION = 'β1.0.1';
   // GAS（Webアプリ）の URL。デプロイ後に設定する
-  const LIVE_API_URL = '';
+  const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbysc3VCDJBFmGnBBLh41xnXy9LLz76jzikC16V9uRd9xNjwBYPW7UonaD1Uiaxee8z4/exec';
   const LIVE_TIMEOUT_MS = 25 * 1000;
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 開いている間の自動再取得（5分）
   const DATA_OLD_MIN = 30;                  // データが古いと警告する分数
