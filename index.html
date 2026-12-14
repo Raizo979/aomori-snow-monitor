@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  青森・八戸 雪情報モニター
+  作成日 : 2026-12-14
+  更新日 : 2026-12-14
+  バージョン : β1.0.0
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="青森市・八戸市周辺のライブカメラ、降雪量予想、積雪・降雪・気温をまとめて表示するダッシュボード">
+  <title>青森・八戸 雪情報モニター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>青森・八戸 雪情報モニター</h1>
+      <span class="version" id="appVersion">β1.0.0</span>
+    </div>
+    <div class="header-meta">
+      <div class="updated">
+        <span class="label">最終更新</span>
+        <time id="updatedAt">—</time>
+        <span class="ago" id="updatedAgo"></span>
+        <span class="live-state" id="liveState" hidden></span>
+      </div>
+      <button type="button" class="btn btn-primary" id="reloadBtn" aria-label="最新の情報を取得">
+        <span class="reload-icon" aria-hidden="true">↻</span> 更新
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <!-- 青森・八戸のブロック（降雪予想＋ライブカメラ） -->
+    <div class="cities">
+      <section class="city" data-city="aomori" aria-labelledby="cityAomori">
+        <h2 class="city-title" id="cityAomori">青森</h2>
+        <div class="forecast-tile" data-area="青森"></div>
+        <div class="grid camera-grid" data-cams="aomori"></div>
+      </section>
+      <section class="city" data-city="hachinohe" aria-labelledby="cityHachinohe">
+        <h2 class="city-title" id="cityHachinohe">八戸</h2>
+        <div class="forecast-tile" data-area="八戸"></div>
+        <div class="grid camera-grid" data-cams="hachinohe"></div>
+      </section>
+    </div>
+
+    <div class="forecast-meta" id="forecastMeta"></div>
+
+    <!-- 観測データ -->
+    <section aria-labelledby="stTitle">
+      <h2 class="section-title" id="stTitle">気象観測 <small>積雪・降雪・気温（毎時）・グラフはタップで値表示</small></h2>
+      <div class="grid station-grid" id="stationGrid"></div>
+    </section>
+
+    <p class="fetch-errors" id="fetchErrors" hidden></p>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      出典：<a href="https://www.data.jma.go.jp/yoho/data/jishin/snow_jpda_latest.pdf" target="_blank" rel="noopener">気象庁 降雪量予想</a>
+      ／ <a href="https://www.koutsu-aomori.com/Road/yukijyoho.html" target="_blank" rel="noopener">青森みち情報（青森県）</a>
+      ／ <a href="https://www.thr.mlit.go.jp/aomori/road/cctv/019.html" target="_blank" rel="noopener">国土交通省 青森河川国道事務所</a>
+      ／ <a href="https://aomori.cc/pc/live/oonocam.html" target="_blank" rel="noopener">aomori.cc</a>
+    </p>
+    <p class="note">本ページは非公式の閲覧用ツールです。ページを開いた時点で各公式サイトから取得しています。運転前には必ず公式情報をご確認ください。</p>
+    <p class="note">青森・八戸 雪情報モニター <span id="footVersion">β1.0.0</span></p>
+  </footer>
+
+  <!-- 拡大表示用フローティングウィンドウ（ドラッグ移動・最小化・閉じる） -->
+  <div class="float-win" id="viewer" role="dialog" aria-modal="false" aria-labelledby="viewerTitle" hidden>
+    <div class="float-bar" id="viewerBar">
+      <span class="float-title" id="viewerTitle">カメラ</span>
+      <div class="win-btns">
+        <button type="button" class="win-btn" data-act="min" aria-label="最小化" title="最小化">–</button>
+        <button type="button" class="win-btn" data-act="close" aria-label="閉じる" title="閉じる">×</button>
+      </div>
+    </div>
+    <div class="float-body" id="viewerBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
