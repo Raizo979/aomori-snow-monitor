@@ -3,7 +3,7 @@
  *
  * 作成日 : 2026-12-14
  * 更新日 : 2026-12-14
- * バージョン : β1.0.0
+ * バージョン : β1.0.1
  *
  * 画面（GitHub Pages）から呼ばれたときに、以下を取得して JSON で返す中継役。
  *   ・降雪量予想（気象庁 PDF）から 青森・八戸 の値
@@ -19,7 +19,7 @@
  * コード修正後：デプロイ → デプロイを管理 → 編集 → バージョン「新バージョン」（URL は変わらない）
  */
 
-var VERSION = 'β1.0.0';
+var VERSION = 'β1.0.1';
 var CACHE_KEY = 'snow_data_v1';
 var CACHE_SEC = 180;
 var MIN_REFRESH_SEC = 60;
@@ -34,7 +34,6 @@ var STATIONS = [
   { id: 'A01', name: '青森', city: 'aomori', url: KOUTSU + '/Road/yukijyoho.cgi/A01' },
   { id: 'E01', name: '野辺地', city: 'aomori', url: KOUTSU + '/Road/yukijyoho.cgi/E01' },
   { id: 'E16', name: '十和田', city: 'hachinohe', url: KOUTSU + '/Road/yukijyoho.cgi/E16' },
-  { id: 'E11', name: '三沢', city: 'hachinohe', url: KOUTSU + '/Road/yukijyoho2.cgi/E11' },
   { id: 'C20', name: '八戸', city: 'hachinohe', url: KOUTSU + '/Road/yukijyoho.cgi/C20' }
 ];
 
