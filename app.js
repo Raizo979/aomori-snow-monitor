@@ -2,12 +2,12 @@
   青森・八戸 雪情報モニター - 画面処理
   作成日 : 2026-12-14
   更新日 : 2026-12-15
-  バージョン : β1.1.1
+  バージョン : β1.3.0
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.1.1';
+  const APP_VERSION = 'β1.3.0';
   // GAS（Webアプリ）の URL。デプロイ後に設定する
   const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbysc3VCDJBFmGnBBLh41xnXy9LLz76jzikC16V9uRd9xNjwBYPW7UonaD1Uiaxee8z4/exec';
   const HIDE_STATIONS = ['E11'];   // 表示しない観測点（三沢）
@@ -218,6 +218,30 @@
     });
   }
 
+  // 気温による観測カードの色。0℃以下が対象で、基準点の間を補間して 0.1℃ ごとに連続的に変える
+  //   最後の基準点（-12℃）より低い気温は同じ色
+  const COLD_STOPS = [
+    [0, [150, 222, 255]],     // 水色
+    [-3, [58, 160, 236]],     // 青
+    [-6, [20, 80, 192]],      // 濃い青
+    [-9, [70, 44, 196]],      // 青紫
+    [-12, [142, 30, 184]],    // 紫
+  ];
+  function coldColor(t) {
+    if (t == null || t > 0) return null;
+    const last = COLD_STOPS[COLD_STOPS.length - 1];
+    const temp = Math.max(t, last[0]);
+    const i = Math.max(1, COLD_STOPS.findIndex(([deg]) => temp >= deg));
+    const [t0, c0] = COLD_STOPS[i - 1];
+    const [t1, c1] = COLD_STOPS[i];
+    const k = (t0 - temp) / (t0 - t1);
+    const rgb = c0.map((v, n) => Math.round(v + (c1[n] - v) * k));
+    // 背景の明るさ（WCAG 相対輝度）から、読みやすい文字色（濃色／白）を選ぶ
+    const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    const bright = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19;
+    return { bg: `rgb(${rgb.join(',')})`, tone: bright ? 'light' : 'dark' };
+  }
+
   // 観測
   function renderStations() {
     const list = (data.stations || []).filter(s => !HIDE_STATIONS.includes(s.id));
@@ -231,6 +255,7 @@
       const fields = s.fields || [];
       const t = L.temp_val;
       const freeze = t != null && t <= 0;
+      const cold = coldColor(t);
       const obsMin = minutesSince(L.time_iso);
       const rows = [];
       if (fields.includes('snow_depth')) rows.push(['積雪深', fmt(L.snow_depth_val, 'cm'), false]);
@@ -243,7 +268,7 @@
       if (freeze) chips.push('<span class="chip cold">凍結注意</span>');
       if ((L.snowfall_val || 0) > 0) chips.push('<span class="chip warn">降雪中</span>');
       return `
-        <article class="card station-card">
+        <article class="card station-card"${cold ? ` data-cold="${cold.tone}" style="--cold-bg:${cold.bg}"` : ''}>
           <div class="st-head">
             <div>
               <div class="st-name">${esc(s.name)}</div>
