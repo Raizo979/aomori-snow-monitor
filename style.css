@@ -1,8 +1,8 @@
 /*
   青森・八戸 雪情報モニター - スタイル
   作成日 : 2026-12-14
-  更新日 : 2026-12-14
-  バージョン : β1.0.0
+  更新日 : 2026-12-15
+  バージョン : β1.1.0
 */
 
 :root {
@@ -112,6 +112,20 @@ main {
   min-width: 0;
 }
 .city-title { margin: 0; font-size: 20px; letter-spacing: .05em; }
+
+/* 降雪予想の階級に応じた地区全体の色（レベルは app.js の snowLevel で決定、0 は通常色） */
+.city { transition: background-color .4s; }
+.city[data-snow-level="1"] { --lv: #1f4e79; --lv-text: #fff; }    /* 00-03 */
+.city[data-snow-level="2"] { --lv: #2874b8; --lv-text: #fff; }    /* 00-05 */
+.city[data-snow-level="3"] { --lv: #f0e07a; --lv-text: #1b1300; } /* 05-10 */
+.city[data-snow-level="4"] { --lv: #f5c211; --lv-text: #1b1300; } /* 05-15 */
+.city[data-snow-level="5"] { --lv: #f59a1b; --lv-text: #1b1300; } /* 10-20 */
+.city[data-snow-level="6"] { --lv: #ea6212; --lv-text: #1b1300; } /* 15-25 */
+.city[data-snow-level="7"] { --lv: #d32f2f; --lv-text: #fff; }    /* 20-30 */
+.city[data-snow-level="8"] { --lv: #a8127a; --lv-text: #fff; }    /* 30-40 以上（最大） */
+.city[data-snow-level]:not([data-snow-level="0"]) { background: var(--lv); border-color: var(--lv); }
+.city[data-snow-level]:not([data-snow-level="0"]) .city-title { color: var(--lv-text); }
+
 .camera-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
 /* 降雪予想タイル */

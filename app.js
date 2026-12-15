@@ -1,13 +1,13 @@
 /*
   青森・八戸 雪情報モニター - 画面処理
   作成日 : 2026-12-14
-  更新日 : 2026-12-14
-  バージョン : β1.0.2
+  更新日 : 2026-12-15
+  バージョン : β1.1.0
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.0.2';
+  const APP_VERSION = 'β1.1.0';
   // GAS（Webアプリ）の URL。デプロイ後に設定する
   const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbysc3VCDJBFmGnBBLh41xnXy9LLz76jzikC16V9uRd9xNjwBYPW7UonaD1Uiaxee8z4/exec';
   const HIDE_STATIONS = ['E11'];   // 表示しない観測点（三沢）
@@ -139,12 +139,23 @@
     }
   }
 
+  // 12時間予想降雪量の階級（気象庁の階級区分の上限値 cm）。
+  // 配列の位置＋1 が注意レベル（1〜8）。30-40 以上はすべて最大レベル 8。予想 0cm・不明は 0（色なし）
+  //   1:00-03  2:00-05  3:05-10  4:05-15  5:10-20  6:15-25  7:20-30  8:30-40以上
+  const SNOW_LEVEL_MAX = [3, 5, 10, 15, 20, 25, 30];
+  function snowLevel(a) {
+    if (!a || a.max_cm == null || a.max_cm <= 0) return 0;
+    const i = SNOW_LEVEL_MAX.findIndex((m) => a.max_cm <= m);
+    return (i < 0 ? SNOW_LEVEL_MAX.length : i) + 1;
+  }
+
   // 降雪量予想
   function renderForecast() {
     const f = data.forecast || {};
     document.querySelectorAll('.forecast-tile').forEach((el) => {
       const name = el.dataset.area;
       const a = (f.areas || []).find((x) => x.name === name);
+      el.closest('.city').dataset.snowLevel = snowLevel(a);   // 地区の枠全体の色（style.css）
       let value;
       if (!a || a.min_cm == null) {
         value = '<div class="fc-value na">—</div>';
