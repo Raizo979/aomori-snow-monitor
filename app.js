@@ -2,12 +2,12 @@
   青森・八戸 雪情報モニター - 画面処理
   作成日 : 2026-12-14
   更新日 : 2026-12-15
-  バージョン : β1.1.0
+  バージョン : β1.1.1
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.1.0';
+  const APP_VERSION = 'β1.1.1';
   // GAS（Webアプリ）の URL。デプロイ後に設定する
   const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbysc3VCDJBFmGnBBLh41xnXy9LLz76jzikC16V9uRd9xNjwBYPW7UonaD1Uiaxee8z4/exec';
   const HIDE_STATIONS = ['E11'];   // 表示しない観測点（三沢）
@@ -172,7 +172,7 @@
     });
     $('forecastMeta').innerHTML = `
       <span>${esc(f.issued_text || '降雪量予想：発表情報なし')}</span>
-      <a class="btn" href="${esc(f.pdf_url || 'https://www.data.jma.go.jp/yoho/data/jishin/snow_jpda_latest.pdf')}" target="_blank" rel="noopener">予想図（PDF）</a>
+      <a class="btn" href="${esc(f.pdf_url || 'https://www.data.jma.go.jp/yoho/data/jishin/snow_jpda_latest.pdf')}" target="_blank" rel="noopener">青森県降雪量予想（PDF）</a>
       <a class="btn" href="${esc(f.map_url || 'https://www.jma.go.jp/bosai/snow/')}" target="_blank" rel="noopener">今後の雪（気象庁）</a>`;
   }
 
